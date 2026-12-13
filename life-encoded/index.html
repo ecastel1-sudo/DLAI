@@ -141,10 +141,17 @@ p:last-child{margin-bottom:0}
 .nav__links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
   background:var(--sky);transition:right .22s ease}
 .nav__links a:hover::after,.nav__links a:focus-visible::after{right:0}
-.nav__links a.is-cta{background:var(--sky);color:var(--ink);border-radius:999px;
-  padding:.45rem 1rem;font-weight:700}
-.nav__links a.is-cta::after{display:none}
-.nav__links a.is-cta:hover{background:var(--paper)}
+.nav__links .is-cta{display:inline-block;background:var(--sky);color:var(--ink);border-radius:999px;
+  padding:.45rem 1rem;font-weight:700;font-size:.86rem;white-space:nowrap;text-decoration:none;
+  cursor:default;transition:transform .2s cubic-bezier(.2,.7,.3,1.4),background-color .18s ease,box-shadow .2s ease}
+.nav__links a.is-cta,.nav__links a .is-cta{cursor:pointer}
+.nav__links .is-cta::after{display:none}
+.nav__links .is-cta:hover{background:var(--paper);transform:translateY(-3px);box-shadow:0 4px 0 var(--sky)}
+.nav__links .is-join{background:var(--rose)}
+.nav__links .is-join:hover{box-shadow:0 4px 0 var(--rose)}
+/* wrapper <a> for Luma links (commented out until the link exists) */
+.nav__links a.luma-nav{padding:0}
+.nav__links a.luma-nav::after{display:none}
 .nav__burger{display:none;margin-left:auto;background:none;border:1.5px solid rgba(255,255,255,.45);
   color:var(--paper);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.82rem;cursor:pointer}
 
@@ -175,14 +182,16 @@ p:last-child{margin-bottom:0}
   padding:.85rem 1.7rem;font-family:var(--display);font-weight:700;font-size:.96rem;
   letter-spacing:-.01em;text-decoration:none;cursor:pointer;
   transition:transform .18s ease,background-color .2s ease,color .2s ease}
-.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .22s cubic-bezier(.2,.7,.3,1.4),background-color .2s ease,color .2s ease,box-shadow .22s ease}
+.btn:hover{transform:translateY(-4px);box-shadow:4px 5px 0 var(--accent)}
+.btn:active{transform:translateY(-1px) scale(.98);box-shadow:1px 2px 0 var(--accent)}
 .btn--fill{background:var(--rose);border-color:var(--rose);color:var(--ink)}
 .btn--fill:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .btn--ghost{color:inherit}
 .btn--ghost:hover{background:currentColor;color:var(--field)}
 .field-black .btn--ghost:hover{color:var(--ink)}
 .btn--big{padding:1.05rem 2.2rem;font-size:clamp(1rem,1.8vw,1.18rem)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3.4vw,40px)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(24px,3.4vw,40px)}
 
 /* ============================================================
    CARDS & GRIDS
@@ -210,8 +219,9 @@ p:last-child{margin-bottom:0}
 .day--hack .day__when{color:var(--rose)}
 
 /* numbers */
-.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:1px;background:currentColor;border:2px solid currentColor;margin-top:clamp(30px,4vw,48px)}
+.figure:last-child:nth-child(odd){grid-column:1 / -1}
 .figure{background:var(--field);padding:clamp(16px,2.4vw,26px) 1rem;text-align:center}
 .figure b{display:block;font-family:var(--display);font-weight:800;
   font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:.86;letter-spacing:-.04em;color:var(--accent)}
@@ -253,7 +263,70 @@ p:last-child{margin-bottom:0}
   background:var(--rose);color:var(--ink);text-decoration:none;font-family:var(--display);
   font-weight:800;font-size:.92rem;padding:13px 22px;border-radius:999px;border:2px solid var(--ink);
   box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .18s ease,background-color .18s ease}
-.fab:hover{transform:translateY(-2px);background:var(--paper)}
+.fab:hover{transform:translateY(-4px);background:var(--paper);box-shadow:4px 6px 0 var(--rose),0 10px 28px rgba(0,0,0,.45)}
+
+/* ============================================================
+   HOVER — boxes lift, tilt toward the cursor (JS below) and take
+   a colour from their own section's palette
+   ============================================================ */
+.field-amber {--hov-bg:var(--blue);   --hov-fg:var(--paper); --hov-num:var(--amber);  --hov-shadow:var(--ink)}
+.field-powder{--hov-bg:var(--pink);   --hov-fg:var(--ink);   --hov-num:var(--ink);    --hov-shadow:var(--ink)}
+.field-violet{--hov-bg:var(--rose);   --hov-fg:var(--ink);   --hov-num:var(--violet); --hov-shadow:var(--ink)}
+.field-orchid{--hov-bg:var(--powder); --hov-fg:var(--ink);   --hov-num:var(--violet); --hov-shadow:var(--ink)}
+.field-teal  {--hov-bg:var(--magenta);--hov-fg:var(--paper); --hov-num:var(--yellow); --hov-shadow:var(--ink)}
+.field-black {--hov-bg:var(--sky);    --hov-fg:var(--ink);   --hov-num:var(--ink);    --hov-shadow:var(--rose)}
+
+/* per-day tints on the program cards */
+.tint-blush {--hov-bg:var(--blush); --hov-fg:var(--ink);--hov-num:var(--violet)}
+.tint-orchid{--hov-bg:var(--orchid);--hov-fg:var(--ink);--hov-num:var(--paper)}
+.tint-lilac {--hov-bg:var(--lilac); --hov-fg:var(--ink);--hov-num:var(--violet)}
+.tint-pink  {--hov-bg:var(--pink);  --hov-fg:var(--ink);--hov-num:var(--paper)}
+.tint-rose  {--hov-bg:var(--rose);  --hov-fg:var(--ink);--hov-num:var(--violet)}
+
+.card,.figure,.org,.day,.tier{
+  --lift:0px;--rx:0deg;--ry:0deg;
+  position:relative;transform:none;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1.3),background-color .22s ease,color .22s ease,box-shadow .25s ease;
+}
+.card:hover,.figure:hover,.org:hover,.day:hover,.tier:hover,
+.luma-day:focus-visible > .day{
+  --lift:-7px;z-index:3;
+  transform:perspective(900px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  background:var(--hov-bg);color:var(--hov-fg);
+  box-shadow:7px 7px 0 var(--hov-shadow);
+}
+.tier:hover{--lift:-4px;box-shadow:3px 4px 0 var(--hov-shadow)}
+.day:hover .day__when,.luma-day:focus-visible .day__when,
+.figure:hover b,.org:hover .org__name,
+.org-link:focus-visible .org__name{color:var(--hov-num)}
+
+/* organiser cards: whole card is a link, with a logo slot */
+.grid--orgs{align-items:stretch}
+.org-link{display:block;height:100%;color:inherit;text-decoration:none}
+.org-link .org{height:100%}
+.org-link:focus-visible{outline:none}
+.org-link:focus-visible > .org{outline:3px solid var(--rose);outline-offset:3px;--lift:-7px;z-index:3;
+  transform:perspective(900px) translateY(var(--lift));background:var(--hov-bg);color:var(--hov-fg);
+  box-shadow:7px 7px 0 var(--hov-shadow)}
+.org__head{display:flex;align-items:center;gap:14px}
+.org__logo{flex:0 0 auto;width:64px;height:64px;border-radius:14px;
+  display:grid;place-items:center;overflow:hidden;
+  border:2px dashed currentColor;opacity:.9;
+  font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.02em;
+  transition:border-color .22s ease}
+.org__logo:has(img){border:0;background:var(--paper);padding:8px}
+.org__logo img{width:100%;height:100%;object-fit:contain}
+.org__go{margin-left:auto;align-self:flex-start;font-family:var(--display);font-weight:800;font-size:1.3rem;
+  line-height:1;transition:transform .22s cubic-bezier(.2,.7,.3,1.4)}
+.org:hover .org__go,.org-link:focus-visible .org__go{transform:translate(3px,-3px)}
+
+/* program grid: equal-height frames, hackathon spans two columns */
+.grid--program{align-items:stretch}
+.grid--program .day{height:100%}
+.luma-day{display:block;height:100%;color:inherit;text-decoration:none}
+.luma-day:focus-visible{outline:none}
+.luma-day:focus-visible > .day{outline:3px solid var(--ink);outline-offset:3px}
+@media (min-width:700px){.grid--program > .day-span{grid-column:span 2}}
 
 @media (max-width:900px){
   .nav__links{position:absolute;top:100%;left:0;right:0;background:#000;flex-direction:column;
@@ -261,7 +334,8 @@ p:last-child{margin-bottom:0}
     border-bottom:1px solid rgba(255,255,255,.18);display:none}
   .nav__links.is-open{display:flex}
   .nav__links a{padding:.7rem 0;font-size:1rem}
-  .nav__links a.is-cta{text-align:center;margin-top:.5rem}
+  .nav__links .is-cta{display:block;text-align:center;margin-top:.5rem;padding:.7rem 1rem;font-size:1rem}
+  .nav__links a.luma-nav{padding:0}
   .nav__burger{display:block}
 }
 @media (max-width:600px){
@@ -297,6 +371,10 @@ p:last-child{margin-bottom:0}
       <a href="#goals">Goals</a>
       <a href="#who">Who we are</a>
       <a href="#previous">2026</a>
+      <!-- LUMA (Join): to go live, uncomment the <a …> and </a> around the span and paste the Luma URL into href -->
+      <!-- <a class="luma-nav" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <span class="is-cta is-join">Join Life Encoded</span>
+      <!-- </a> -->
       <a class="is-cta" href="#sponsors">Sponsor us</a>
     </nav>
   </div>
@@ -331,9 +409,9 @@ p:last-child{margin-bottom:0}
 <section class="band field-amber" id="about">
   <div class="wrap">
     <h2 class="poster" data-echo="what life&#10;encoded is"><span>what life<br>encoded is</span></h2>
-    <p class="lede">Life Encoded is a European AI–Bio Week: 7 days in Lausanne, on the EPFL campus, bringing together the researchers, builders and entrepreneurs working where machine learning meets bioengineering.</p>
-    <p class="lede" style="margin-top:1em">The week runs a <strong>48-hour hackathon</strong>, with multiple working tracks on the field's open problems, and an ecosystem summit with two round tables connecting labs, startups and industry.</p>
-    <p class="lede" style="margin-top:1em">Europe has the science and the talent for this field. What it lacks is a room where all of it shows up at once — Life Encoded is that room.</p>
+    <p class="lede">Life Encoded is a European AI–Bio Week: 7 days in Lausanne, on the EPFL campus, bringing together the researchers, builders and entrepreneurs working at the frontier of machine learning and bioengineering.</p>
+    <p class="lede" style="margin-top:1em">The week end in a <strong>48-hour weekend hackathon</strong>, with multiple working tracks on the field's open problems, and an ecosystem summit with two round tables connecting labs, startups and industry.</p>
+    <p class="lede" style="margin-top:1em">Europe has the science and the talent for this field. Life Encoded creates the room where the brilliant minds driving Bio-Innovation meet.</p>
 
     <div class="figures">
       <div class="figure"><b>7</b><span>days in Lausanne</span></div>
@@ -349,38 +427,58 @@ p:last-child{margin-bottom:0}
 <!-- ============================ THE WEEK ============================ -->
 <section class="band field-powder" id="program">
   <div class="wrap">
-    <h2 class="poster" data-echo="the week,&#10;day by day"><span>the week,<br>day by day</span></h2>
+    <h2 class="poster" data-echo="Ai x Bio Week&#10;2027 - program"><span>Ai x Bio Week<br>2027 - program</span></h2>
 
-    <div class="grid grid--3">
-      <article class="day">
+    <!--
+      LUMA LINKS — every frame below is wrapped in a commented-out <a>.
+      To make a frame clickable: delete the comment markers around its
+      opening a-tag line and its closing a-tag line, then paste the Luma URL into href.
+    -->
+    <div class="grid grid--3 grid--program">
+      <!-- <a class="luma-day" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <article class="day tint-blush">
+        <span class="day__when">Tuesday 2 March</span>
+        <h3 class="day__title">DLAI Binder Challenge – Design Review</h3>
+        <span class="day__who">Week kick-off</span>
+        <p>A critical design review for DLAI's Binder Challenge opens the week, launching Life Encoded and putting the spotlight on DLAI's Binder Challenge project and MAKE.</p>
+      </article>
+      <!-- </a> -->
+
+      <!-- <a class="luma-day" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <article class="day tint-orchid">
         <span class="day__when">Wednesday 3 March</span>
         <h3 class="day__title">From paper to pipeline</h3>
         <span class="day__who">50+ attendees expected</span>
-        <p>Where is ML × Bio research actually heading? Researchers working at the frontier on what's now possible, what still breaks, and the questions the science is raising faster than anyone can answer them.</p>
+        <p>Where is ML × Bio research actually heading? Researchers working at the frontier on what's now possible meet to answer the pressing questions raised by the use of Ai applied to science.</p>
       </article>
+      <!-- </a> -->
 
-      <article class="day">
+      <!-- <a class="luma-day" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <article class="day tint-lilac">
         <span class="day__when">Thursday 4 March</span>
         <h3 class="day__title">Founder's roundtable</h3>
         <span class="day__who">50+ attendees expected</span>
-        <p>How does AI meet bioengineering in the real world? At the innovation summit, founders building at that intersection talk about what it actually takes — what worked, what didn't, and what they'd tell someone starting now.</p>
+        <p>How does AI meet bioengineering in the real world? At the innovation summit, founders building at that intersection of Ai x Bio talk about what it actually takes — what worked, what didn't, and what they'd tell someone starting now.</p>
       </article>
+      <!-- </a> -->
 
-      <article class="day">
+      <!-- <a class="luma-day" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <article class="day tint-pink">
         <span class="day__when">Friday 5 March</span>
         <h3 class="day__title">Bioinnovation dinner</h3>
         <span class="day__who">40 attendees expected</span>
         <p>We host dinner to thank our sponsors and the AI × Bio community that makes Life Encoded possible. Inspiring conversation, connecting with talent, and discovering new opportunities in the field across Europe.</p>
       </article>
-    </div>
+      <!-- </a> -->
 
-    <div class="grid grid--2" style="margin-top:clamp(14px,1.9vw,22px)">
-      <article class="day day--hack">
+      <!-- <a class="luma-day day-span" href="https://lu.ma/REPLACE-WITH-LUMA-LINK" target="_blank" rel="noopener"> -->
+      <article class="day day--hack day-span tint-rose">
         <span class="day__when">Saturday 6 – Sunday 7 March</span>
         <h3 class="day__title">Weekend hackathon</h3>
         <span class="day__who">48 hours · multiple tracks</span>
         <p>Mixed teams ship working prototypes against the hardest problems in the field, with mentors and judges drawn from our partner labs and sponsors.</p>
       </article>
+      <!-- </a> -->
     </div>
   </div>
 </section>
@@ -395,19 +493,19 @@ p:last-child{margin-bottom:0}
     <div class="grid grid--4">
       <article class="card">
         <h3>Connect</h3>
-        <p>Bring Europe's AI-bio community — researchers, engineers, founders and investors — into one place for the first time.</p>
+        <p>Bring Europe's AI-bio community — researchers, engineers, founders and investors — into one place.</p>
       </article>
       <article class="card">
         <h3>Build</h3>
-        <p>A 48-hour hackathon where mixed teams ship working prototypes against the hardest problems in the field.</p>
+        <p>The weekend hackathon pushes young students to build outstanding innovations, leveraging state-of-the-art tools to build at the edge of what's possible.</p>
       </article>
       <article class="card">
         <h3>Innovate</h3>
-        <p>Turn what gets built into what gets founded: teams meeting co-founders, founders meeting capital, and the next cohort seeing that a European bio-AI company is a thing you can start.</p>
+        <p>The week is meant to stimulate innovation: teams meeting co-founders, founders meeting capital, and evolving the European Ai x Bio community.</p>
       </article>
       <article class="card">
         <h3>Inspire</h3>
-        <p>We are all a product of our own environment. This is why BEAM creates the space where inspiring like-minded innovators meet — to spark the boldest conversations that will shape the future.</p>
+        <p>We are all a product of our own environment. This is why Life Encoded creates the space where inspiring like-minded innovators meet — to spark the boldest conversations that will shape the future.</p>
       </article>
     </div>
   </div>
@@ -430,8 +528,8 @@ p:last-child{margin-bottom:0}
     </div>
 
     <div class="cta-row">
-      <a class="btn btn--ghost btn--big" href="/previous-editions/PDW-2026">Check out the previous editions</a>
-      <a class="btn btn--fill" href="/previous-editions/PDW-2026">2026</a>
+      <a class="btn btn--ghost btn--big" href="previous-editions/PDW-2026.html">Check out the previous editions</a>
+      <a class="btn btn--fill" href="previous-editions/PDW-2026.html">2026</a>
     </div>
   </div>
 </section>
@@ -444,9 +542,17 @@ p:last-child{margin-bottom:0}
     <h2 class="poster" data-echo="who&#10;we are"><span>who<br>we are</span></h2>
     <p class="lede">Life Encoded is organised by three student associations working at the intersection of AI and biology.</p>
 
-    <div class="grid grid--3">
+    <div class="grid grid--3 grid--orgs">
+      <a class="org-link" href="https://www.dlai.ch" target="_blank" rel="noopener" aria-label="DLAI website (opens in a new tab)">
       <article class="org">
-        <span class="org__name">DLAI</span>
+        <div class="org__head">
+          <!-- LOGO: replace "DLAI" with <img src="assets/logo-dlai.png" alt="DLAI logo"> -->
+          <span class="org__logo" aria-hidden="true">
+            <img src="/DLAI-logo.png" alt="DLAI logo">
+        </span>
+          <span class="org__name">DLAI</span>
+          <span class="org__go" aria-hidden="true">↗</span>
+        </div>
         <div class="org__nums">
           <div><b>12</b><span>projects</span></div>
           <div><b>40</b><span>students</span></div>
@@ -454,18 +560,36 @@ p:last-child{margin-bottom:0}
         </div>
         <p>Designing Life with AI is an engineering project where students design, model, and experimentally test novel proteins using computational tools and wet-lab methods.</p>
       </article>
+      </a>
 
+      <a class="org-link" href="https://aesv-epfl.ch/sv-industry/" target="_blank" rel="noopener" aria-label="SV Industry website (opens in a new tab)">
       <article class="org">
-        <span class="org__name">SV Industry</span>
+        <div class="org__head">
+          <!-- LOGO: replace "SV" with <img src="assets/logo-sv-industry.png" alt="SV Industry logo"> -->
+          <span class="org__logo" aria-hidden="true">
+            <img src="/logo_sv_industry-1024x1024.png" alt="SV industry logo">
+          </span>
+          <span class="org__name">SV Industry</span>
+          <span class="org__go" aria-hidden="true">↗</span>
+        </div>
         <div class="org__nums">
           <div><b>7</b><span>events / year</span></div>
           <div><b>50–100</b><span>participants / event</span></div>
         </div>
         <p>The mission of SV Industry is to bridge the gap between Life Sciences Engineering students and industry actors. We organise conferences, workshops and roundtables throughout the year.</p>
       </article>
+      </a>
 
+      <a class="org-link" href="https://www.beam-eu.bio" target="_blank" rel="noopener" aria-label="BEAM website (opens in a new tab)">
       <article class="org">
-        <span class="org__name">BEAM</span>
+        <div class="org__head">
+          <!-- LOGO: replace "BEAM" with <img src="assets/logo-beam.png" alt="BEAM logo"> -->
+          <span class="org__logo" aria-hidden="true">
+            <img src="/BEAM-logo.png" alt="BEAM logo">
+          </span>
+          <span class="org__name">BEAM</span>
+          <span class="org__go" aria-hidden="true">↗</span>
+        </div>
         <div class="org__nums">
           <div><b>6</b><span>universities</span></div>
           <div><b>4</b><span>countries</span></div>
@@ -473,6 +597,7 @@ p:last-child{margin-bottom:0}
         </div>
         <p>BioEngineering and Machine Learning Europe is a non-profit association connecting Europe's emerging talent in AI applied to biology. Founded in 2026 across EPFL, TUM and Sorbonne Université, BEAM runs from 6 technical institutions in 4 countries. Life Encoded is its first European week.</p>
       </article>
+      </a>
     </div>
   </div>
 </section>
@@ -484,7 +609,7 @@ p:last-child{margin-bottom:0}
   <div class="wrap">
     <p class="kicker">Partner with us</p>
     <h2 class="poster" data-echo="sponsor&#10;life encoded"><span>sponsor<br>life encoded</span></h2>
-    <p class="lede">One week, the whole European AI × Bio room: top engineering students, the labs training them, and the founders hiring them.</p>
+    <p class="lede">One week that gathers the whole European AI × Bio community: top engineering students, labs, and Ai x Bio founders shaping the future of the field.</p>
 
     <div class="figures">
       <div class="figure"><b>80</b><span>hackers expected</span></div>
@@ -507,13 +632,13 @@ p:last-child{margin-bottom:0}
       </article>
     </div>
 
-    <div class="tiers" aria-label="Sponsorship tiers">
+    <!--div class="tiers" aria-label="Sponsorship tiers">
       <span class="tier">Bronze</span>
       <span class="tier">Silver</span>
       <span class="tier">Gold</span>
       <span class="tier">Computing resources</span>
       <span class="tier">Food &amp; catering</span>
-    </div>
+    </div-->
     <p class="lede" style="margin-top:1.2em">Packages, benefits and pricing are in the sponsorship dossier. Ruby Volhard, our Head of Sponsorships, will send it over and tailor a package to what you need.</p>
 
     <div class="cta-row">
@@ -605,11 +730,31 @@ burger.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', String(open));
 });
 navlinks.addEventListener('click', e => {
-  if (e.target.tagName === 'A'){
+  if (e.target.closest('a')){
     navlinks.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* hover tilt: info boxes lean gently toward the cursor while lifted.
+   Mouse/trackpad only, and off when the visitor prefers reduced motion. */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card,.figure,.org,.day,.tier').forEach(el => {
+    const max = el.classList.contains('tier') ? 3 : el.classList.contains('figure') ? 7 : 4.5;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', (x * max * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (-y * max * 2).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    });
+  });
+}
 </script>
 
 </body>
